@@ -43,9 +43,4 @@ public class ProductController {
     public List<Product> getByCategory(@RequestParam("name") String categoryName) {
         return service.getByCategoryName(categoryName);
     }
-
-    @GetMapping("/{id}")
-    public Product getById(@PathVariable Long id) {
-        return service.getById(id);
-    }
 }
