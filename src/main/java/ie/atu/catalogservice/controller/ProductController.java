@@ -1,10 +1,12 @@
 package ie.atu.catalogservice.controller;
 
+import ie.atu.catalogservice.dto.CreateProductRequest;
 import ie.atu.catalogservice.model.Product;
 import ie.atu.catalogservice.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -23,8 +25,23 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Product create(@RequestBody Product product) {
-        return service.create(product);
+    public Product createProduct(@RequestBody CreateProductRequest request) {
+        return service.createProduct(request);
+    }
+
+    @GetMapping("/{id}")
+    public Product getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @GetMapping("/min-price")
+    public List<Product> getByMinPrice(@RequestParam("price") BigDecimal price) {
+        return service.getByMinPrice(price);
+    }
+
+    @GetMapping("/by-category")
+    public List<Product> getByCategory(@RequestParam("name") String categoryName) {
+        return service.getByCategoryName(categoryName);
     }
 
     @GetMapping("/{id}")
