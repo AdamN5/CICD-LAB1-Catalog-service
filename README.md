@@ -1,7 +1,22 @@
-# Catalog Service
+# Lab 9 - Mockito and MockMvc
 
-Catalog service for CICD-1. It runs on port 8081 and saves products in an H2 database.
+# Running the tests
 
-- GET /products/min-price?price=100 gets products that cost 100 or more.
-- GET /products/by-category?name=Computers gets products in that category.
-- POST /products needs a categoryId that already exists, like {"name": "Keyboard", "price": 79.99, "categoryId": 2}. If its missing or wrong you get a 400.
+Run **test** in the Maven panel.
+
+# Reflection
+
+**1.**
+@Mock just makes a fake object with Mockito. @MockitoBean puts a fake bean into the Spring context so the controller uses it.
+
+**2.**
+ProductService uses both of them, so I mocked both to test only the service and not the database.
+
+**3.**
+It only shows the request worked, not that the right products came back, so I checked the JSON too.
+
+**4.**
+To make sure a product doesn't get saved when the category is invalid.
+
+**5.**
+No, because the repository is mocked and the query never runs. You'd need an integration test with the real database.
